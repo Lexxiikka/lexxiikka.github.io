@@ -8,14 +8,22 @@
     <link rel="icon" type="image/png" href="assets/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Underdog&display=swap">
+    <link id="font-css" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Underdog&display=swap"
+        media="print" onload="this.media='all';this.dataset.state='ok'"
+        onerror="this.media='all';this.dataset.state='err'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Underdog&display=swap">
+    </noscript>
     <style>
+        html {
+            background: #1f1f1f;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Underdog', Calibri, system-ui, sans-serif;
-            user-select: none;
         }
 
         .home-theme #profile-block {
@@ -302,6 +310,15 @@
             line-height: 1.5;
             margin-bottom: 10px;
             opacity: 1 !important;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: color 0.2s;
+        }
+
+        #profile-bio:hover {
+            color: #fff;
         }
 
         .bio-separator {
@@ -445,18 +462,149 @@
         }
 
         #start-screen {
+            --ld-accent: #7b01fb;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.9);
-            backdrop-filter: blur(10px);
+            inset: 0;
+            background: #1f1f1f;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             z-index: 30;
+            cursor: default;
+            transition: background-color 0.5s ease;
+        }
+
+        #start-screen.ready {
             cursor: pointer;
+        }
+
+        #start-screen.ld-white {
+            background: #000;
+        }
+
+        #start-screen.ld-fade {
+            background: rgba(0, 0, 0, 0.75);
+            transition-duration: 0.8s;
+        }
+
+        #loader-zone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            width: min(560px, 86vw);
+            text-align: center;
+            transform: translateY(-3vh);
+        }
+
+        #loader-zone,
+        #loader-zone * {
+            font-family: Arial, "Liberation Sans", "Helvetica Neue", Helvetica, sans-serif;
+            transition: color 0.5s ease, text-shadow 0.5s ease, background-color 0.5s ease,
+                border-color 0.5s ease, box-shadow 0.5s ease, opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .ld-title {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #fff;
+            text-shadow: 2px 2px 2px #000;
+        }
+
+        .ld-subtitle {
+            font-size: 12px;
+            line-height: 1.3;
+            color: #151515;
+        }
+
+        .ld-text {
+            font-size: 16px;
+            line-height: 1.4;
+            color: #fff;
+            text-shadow: 2px 2px 2px #000;
+        }
+
+        .ld-spinner {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 5px solid rgba(123, 1, 251, 0.25);
+            border-top-color: var(--ld-accent);
+            box-shadow: 0 0 14px rgba(123, 1, 251, 0.45);
+            animation: ldSpin 0.9s linear infinite;
+        }
+
+        @keyframes ldSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .ld-bar {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #333;
+            overflow: hidden;
+        }
+
+        #loader-zone .ld-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 4px;
+            background: var(--ld-accent);
+            box-shadow: 0 0 10px rgba(123, 1, 251, 0.7);
+            transition: width 0.3s ease, background-color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .ld-counter {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 18px;
+            font-size: 14px;
+            color: #bdbdbd;
+        }
+
+        .ld-counter b {
+            color: var(--ld-accent);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ld-white .ld-title,
+        .ld-white .ld-text,
+        .ld-white .ld-counter,
+        .ld-white .ld-counter b {
+            color: #fff;
+            text-shadow: 0 0 6px #fff, 0 0 14px rgba(255, 255, 255, 0.8);
+        }
+
+        .ld-white .ld-spinner {
+            border-color: rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            box-shadow: 0 0 12px #fff;
+        }
+
+        .ld-white .ld-bar {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 10px #fff;
+        }
+
+        #start-screen.ld-white .ld-fill {
+            background: #fff;
+            box-shadow: 0 0 10px #fff;
+        }
+
+        .ld-fade .ld-item {
+            opacity: 0;
+            transform: scale(1.6);
+        }
+
+        body.site-pending .container>:not(#bg-container) {
+            visibility: hidden;
         }
 
         #start-text {
@@ -545,10 +693,22 @@
     </style>
 </head>
 
-<body class="home-theme">
+<body class="home-theme site-pending">
     <div id="error-toasts"></div>
     <div id="start-screen">
-        <div id="start-text">Идет подгрузка контента страницы 0%</div>
+        <div id="loader-zone">
+            <div class="ld-item"><div class="ld-spinner"></div></div>
+            <div class="ld-item ld-title">Идет загрузка контента сайта.</div>
+            <div class="ld-item ld-subtitle">Мы не можем вас пропустить, пока тут не станет красиво..</div>
+            <div class="ld-item ld-text">Подождите, совсем скоро мы покажем, зачем вы здесь.</div>
+            <div class="ld-item ld-bar"><div class="ld-fill" id="ld-fill"></div></div>
+            <div class="ld-item ld-counter">
+                <span>Загружено: <b id="ld-done">0</b> / <b id="ld-total">0</b></span>
+                <span>Осталось: <b id="ld-left">0</b></span>
+                <span><b id="ld-pct">0%</b></span>
+            </div>
+        </div>
+        <div id="start-text"></div>
     </div>
     <div class="container">
         <div id="bg-container">
@@ -663,6 +823,7 @@
     <script>
         let names = [];
         let quotes = [];
+        let bioDefaults = { hold_ms: 2000, delete_delay_ms: 8 };
         let mainSoundMultiplier = 1;
         const assetCache = new Map();
         const failedAssets = [];
@@ -739,6 +900,43 @@
             });
         }
 
+        function nonNegativeMs(value, fallback) {
+            const n = Number(value);
+            return Number.isFinite(n) && n >= 0 ? n : fallback;
+        }
+
+        function parseBioDefaults(raw) {
+            const src = raw && typeof raw === 'object' ? raw : {};
+            return {
+                hold_ms: nonNegativeMs(src.hold_ms, 2000),
+                delete_delay_ms: nonNegativeMs(src.delete_delay_ms, 8)
+            };
+        }
+
+        function parseQuote(raw) {
+            const obj = raw && typeof raw === 'object' ? raw : { text: raw };
+            const src = String(obj.text ?? '');
+            const pauses = {};
+            let text = '';
+            let last = 0;
+            let m;
+            const re = /\{pause:(\d+)\}/g;
+            while ((m = re.exec(src)) !== null) {
+                text += src.slice(last, m.index);
+                pauses[text.length] = (pauses[text.length] || 0) + Number(m[1]);
+                last = re.lastIndex;
+            }
+            text += src.slice(last);
+            const autoTail = /\p{P}$/u.test(text);
+            if (autoTail) text += ' ';
+            return {
+                text,
+                pauses,
+                autoTail,
+                hold: nonNegativeMs(obj.hold_ms, bioDefaults.hold_ms)
+            };
+        }
+
         async function loadTextConfig() {
             try {
                 const response = await fetch('text_config.json', { cache: 'no-cache' });
@@ -748,6 +946,7 @@
                 const data = await response.json();
                 names = Array.isArray(data.names) ? data.names : [];
                 quotes = Array.isArray(data.quotes) ? data.quotes : [];
+                bioDefaults = parseBioDefaults(data.bio_defaults);
                 mainSoundMultiplier = parseMultiplier(data.sound_multiplier);
                 console.log(`[text_config] Имён: ${names.length}, цитат: ${quotes.length}, множитель звука: ${mainSoundMultiplier}`);
             } catch (err) {
@@ -755,11 +954,44 @@
                 showError('Не удалось загрузить text_config.json. Тексты заменены на запасные.');
                 names = ["Lexxikka"];
                 quotes = ["..."];
+                bioDefaults = parseBioDefaults(null);
                 mainSoundMultiplier = 1;
             }
         }
 
-        let profileAssetsLoaded = false;
+        let assetsReady = false;
+        let setupReady = false;
+        let siteReady = false;
+        let beginIntro = null;
+
+        function tryBeginIntro() {
+            if (siteReady || !assetsReady || !setupReady || !beginIntro) return;
+            siteReady = true;
+            document.getElementById('start-screen').classList.add('ready');
+            beginIntro();
+        }
+
+        function setLoaderProgress(done, total, pct) {
+            document.getElementById('ld-done').textContent = done;
+            document.getElementById('ld-total').textContent = total;
+            document.getElementById('ld-left').textContent = total - done;
+            document.getElementById('ld-pct').textContent = pct + '%';
+            document.getElementById('ld-fill').style.width = pct + '%';
+        }
+
+        function loadSiteFont() {
+            const link = document.getElementById('font-css');
+            const cssReady = new Promise(resolve => {
+                if (!link || link.dataset.state) return resolve();
+                link.addEventListener('load', resolve, { once: true });
+                link.addEventListener('error', resolve, { once: true });
+            });
+            const timeout = new Promise(resolve => setTimeout(resolve, 8000));
+            return Promise.race([
+                cssReady.then(() => document.fonts.load('16px Underdog', 'АаБбВвЯя Aa')),
+                timeout
+            ]).catch(() => { });
+        }
 
         function initMedia() {
             const bgm = document.getElementById('background-music');
@@ -773,7 +1005,6 @@
         }
 
         async function preloadProfileAssets() {
-            const startText = document.getElementById('start-text');
             const images = [
                 'assets/profile.png', 'assets/developer.png', 'assets/1c.png', 'assets/py.png',
                 'assets/js.png', 'assets/owner.gif', 'assets/aal.png', 'assets/staff.gif',
@@ -787,7 +1018,7 @@
                 'assets/music_main.mp3'
             ];
             const jobs = [
-                (set) => document.fonts.load('16px Underdog').catch(() => { }).then(() => set(1)),
+                (set) => loadSiteFont().then(() => set(1)),
                 ...images.map(src => (set) => decodeImage(src).then(ok => { if (!ok) reportAsset(src); set(1); })),
                 ...media.map(src => (set) => fetchToBlobUrl(src, set)
                     .catch(err => reportAsset(src, err.message)).then(() => set(1)))
@@ -795,8 +1026,10 @@
             const progress = new Array(jobs.length).fill(0);
             const render = () => {
                 const pct = Math.floor(progress.reduce((a, b) => a + b, 0) / jobs.length * 100);
-                startText.textContent = `Идет подгрузка контента страницы ${pct}%`;
+                const done = progress.filter(v => v >= 1).length;
+                setLoaderProgress(done, jobs.length, pct);
             };
+            render();
             await Promise.all(jobs.map((job, i) => job(v => { progress[i] = v; render(); })));
 
             const bg1 = document.getElementById('bg-video-1');
@@ -807,7 +1040,9 @@
             bgm.src = cached('assets/music_main.mp3');
             watchMedia(bgm, 'assets/music_main.mp3');
 
-            profileAssetsLoaded = true;
+            setLoaderProgress(jobs.length, jobs.length, 100);
+            assetsReady = true;
+            tryBeginIntro();
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
@@ -830,32 +1065,49 @@
             let startIndex = 0;
             let startCursorVisible = true;
             let typeWriterInterval;
-            let typewriterComplete = false;
+            let startBlinkTimer;
+            let introTimer;
+            let siteStarted = false;
+
+            const loaderZone = document.getElementById('loader-zone');
+            const WHITE_MS = 500;
+            const FADE_MS = 800;
 
             function runStartScreenEffect() {
                 const finalMessage = "Ну же, один клик во имя повелителя. . .";
-                if (!profileAssetsLoaded) {
+                if (startIndex <= finalMessage.length) {
+                    startTextContent = finalMessage.slice(0, startIndex);
+                    startText.textContent = startTextContent + (startCursorVisible ? '|' : ' ');
+                    if (startIndex < finalMessage.length) startIndex++;
                     typeWriterInterval = setTimeout(runStartScreenEffect, 100);
-                } else if (!typewriterComplete) {
-                    if (startIndex <= finalMessage.length) {
-                        startTextContent = finalMessage.slice(0, startIndex);
+                } else {
+                    startBlinkTimer = setInterval(() => {
+                        startCursorVisible = !startCursorVisible;
                         startText.textContent = startTextContent + (startCursorVisible ? '|' : ' ');
-                        if (startIndex < finalMessage.length) startIndex++;
-                        typeWriterInterval = setTimeout(runStartScreenEffect, 100);
-                    } else {
-                        typewriterComplete = true;
-                        setInterval(() => {
-                            startCursorVisible = !startCursorVisible;
-                            startText.textContent = startTextContent + (startCursorVisible ? '|' : ' ');
-                        }, 500);
-                    }
+                    }, 500);
                 }
             }
-            runStartScreenEffect();
+
+            beginIntro = () => {
+                introTimer = setTimeout(() => {
+                    startScreen.classList.add('ld-white');
+                    introTimer = setTimeout(() => {
+                        startScreen.classList.add('ld-fade');
+                        introTimer = setTimeout(() => {
+                            loaderZone.classList.add('hidden');
+                            runStartScreenEffect();
+                        }, FADE_MS);
+                    }, WHITE_MS);
+                }, 250);
+            };
 
             function handleStartScreenClick() {
-                if (!profileAssetsLoaded) return;
+                if (!siteReady || siteStarted) return;
+                siteStarted = true;
+                document.body.classList.remove('site-pending');
+                clearTimeout(introTimer);
                 clearTimeout(typeWriterInterval);
+                clearInterval(startBlinkTimer);
                 startScreen.classList.add('hidden');
                 backgroundMusic.muted = false;
                 backgroundMusic.currentTime = 0;
@@ -875,11 +1127,6 @@
             }
 
             startScreen.addEventListener('click', handleStartScreenClick);
-
-            startScreen.addEventListener('touchstart', (e) => {
-                if (!profileAssetsLoaded || !typewriterComplete) { e.preventDefault(); return; }
-                handleStartScreenClick();
-            });
 
             function initializeVisitorCounter() {
                 const totalVisitors = Math.floor(Math.random() * 900000) + 100000;
@@ -930,35 +1177,80 @@
             let bioText = '';
             let bioIndex = 0;
             let bioMessageIndex = 0;
-            let isBioDeleting = false;
+            let bioState = 'typing';
+            let bioCurrent = null;
+            let bioPausedAt = -1;
+            let bioTimer = null;
+            let bioRunning = false;
             let bioCursorVisible = true;
 
-            function typeWriterBio() {
-                if (quotes.length === 0) {
-                    profileBio.textContent = "";
-                    return;
-                }
-                if (!isBioDeleting && bioIndex < quotes[bioMessageIndex].length) {
-                    bioText = quotes[bioMessageIndex].slice(0, bioIndex + 1);
-                    bioIndex++;
-                } else if (isBioDeleting && bioIndex > 0) {
-                    bioText = quotes[bioMessageIndex].slice(0, bioIndex - 1);
-                    bioIndex--;
-                } else if (bioIndex === quotes[bioMessageIndex].length) {
-                    isBioDeleting = true;
-                    setTimeout(typeWriterBio, 2000);
-                    return;
-                } else if (bioIndex === 0 && isBioDeleting) {
-                    isBioDeleting = false;
-                    bioMessageIndex = (bioMessageIndex + 1) % quotes.length;
-                }
+            function scheduleBio(ms) {
+                clearTimeout(bioTimer);
+                bioTimer = setTimeout(typeWriterBio, ms);
+            }
+
+            function renderBio() {
                 profileBio.textContent = bioText + (bioCursorVisible ? '|' : ' ');
                 if (Math.random() < 0.1) {
                     profileBio.classList.add('glitch');
                     setTimeout(() => profileBio.classList.remove('glitch'), 200);
                 }
-                setTimeout(typeWriterBio, isBioDeleting ? 20 : Math.floor(Math.random() * 101) + 30);
             }
+
+            function typeWriterBio() {
+                bioRunning = true;
+                if (quotes.length === 0) {
+                    profileBio.textContent = "";
+                    return;
+                }
+                if (!bioCurrent) bioCurrent = parseQuote(quotes[bioMessageIndex]);
+                const q = bioCurrent;
+
+                if (bioState === 'holding') {
+                    bioState = 'deleting';
+                }
+
+                if (bioState === 'typing') {
+                    const pause = q.pauses[bioIndex];
+                    if (pause && bioPausedAt !== bioIndex) {
+                        bioPausedAt = bioIndex;
+                        scheduleBio(pause);
+                        return;
+                    }
+                    bioIndex += (q.autoTail && bioIndex === q.text.length - 2) ? 2 : 1;
+                    bioText = q.text.slice(0, bioIndex);
+                    renderBio();
+                    if (bioIndex >= q.text.length) {
+                        bioState = 'holding';
+                        scheduleBio(q.hold);
+                    } else {
+                        scheduleBio(Math.floor(Math.random() * 101) + 30);
+                    }
+                    return;
+                }
+
+                if (bioIndex > 0) {
+                    bioIndex -= (q.autoTail && bioIndex === q.text.length) ? 2 : 1;
+                    if (bioIndex < 0) bioIndex = 0;
+                    bioText = q.text.slice(0, bioIndex);
+                    renderBio();
+                }
+                if (bioIndex > 0) {
+                    scheduleBio(bioDefaults.delete_delay_ms);
+                } else {
+                    bioMessageIndex = (bioMessageIndex + 1) % quotes.length;
+                    bioCurrent = null;
+                    bioPausedAt = -1;
+                    bioState = 'typing';
+                    scheduleBio(Math.floor(Math.random() * 101) + 30);
+                }
+            }
+
+            profileBio.addEventListener('click', () => {
+                if (!bioRunning || bioState === 'deleting') return;
+                bioState = 'deleting';
+                scheduleBio(0);
+            });
             setInterval(() => {
                 bioCursorVisible = !bioCursorVisible;
                 profileBio.textContent = bioText + (bioCursorVisible ? '|' : ' ');
@@ -1015,8 +1307,11 @@
                 }, 500);
             });
 
-            preloadProfileAssets();
+            setupReady = true;
+            tryBeginIntro();
         });
+
+        preloadProfileAssets();
     </script>
 </body>
 
